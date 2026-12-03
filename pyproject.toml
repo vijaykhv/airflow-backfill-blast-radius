@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "airflow-backfill-blast-radius"
+version = "1.0.0"
+description = "Cross-warehouse Airflow backfill idempotency and undeclared partition coupling analyzer"
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [
+    { name = "Hanuma Venkata Vijay Kamal Konduri", email = "vijaykamalk@mycvcareer.com" }
+]
+license = { text = "MIT" }
+dependencies = []
+
+[project.scripts]
+airflow-backfill-blast-radius = "airflow_backfill_blast_radius.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint.per-file-ignores]
+"tools/render_pages.py" = ["E501"]
