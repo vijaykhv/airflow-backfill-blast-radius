@@ -1,0 +1,62 @@
+{
+  "name": "exp_04_strict_policy",
+  "seed": 20260417,
+  "sample_size": 360,
+  "headline_metric_name": "duplicated_partitions_created",
+  "headline_metric_value": 21,
+  "resolution_floor_pct": 12.5,
+  "uncomfortable_finding": "Airflow graph showed 2 downstream tasks, missing 5 cross-DAG consumers and duplicating 21 partitions.",
+  "details": {
+    "headline_metric_name": "duplicated_partitions_created",
+    "headline_metric_value": 21,
+    "uncomfortable_finding": "Airflow graph showed 2 downstream tasks, missing 5 cross-DAG consumers and duplicating 21 partitions.",
+    "seven_day_backfill": {
+      "root_task": "glue_raw_orders",
+      "backfill_days": 7,
+      "declared_downstream_count": 2,
+      "true_blast_radius_count": 7,
+      "undeclared_cross_dag_hits": 5,
+      "undeclared_task_ids": [
+        "adf_risk_sync",
+        "feature_store_build",
+        "pbi_exec_refresh",
+        "sf_revenue_rollup",
+        "synapse_risk_mart"
+      ],
+      "non_idempotent_append_tasks": 3,
+      "duplicated_partitions_created": 21
+    },
+    "thirty_day_backfill": {
+      "root_task": "glue_raw_orders",
+      "backfill_days": 30,
+      "declared_downstream_count": 2,
+      "true_blast_radius_count": 7,
+      "undeclared_cross_dag_hits": 5,
+      "undeclared_task_ids": [
+        "adf_risk_sync",
+        "feature_store_build",
+        "pbi_exec_refresh",
+        "sf_revenue_rollup",
+        "synapse_risk_mart"
+      ],
+      "non_idempotent_append_tasks": 3,
+      "duplicated_partitions_created": 90
+    },
+    "midstream_backfill": {
+      "root_task": "sf_curated_orders",
+      "backfill_days": 7,
+      "declared_downstream_count": 0,
+      "true_blast_radius_count": 4,
+      "undeclared_cross_dag_hits": 4,
+      "undeclared_task_ids": [
+        "adf_risk_sync",
+        "pbi_exec_refresh",
+        "sf_revenue_rollup",
+        "synapse_risk_mart"
+      ],
+      "non_idempotent_append_tasks": 3,
+      "duplicated_partitions_created": 21
+    },
+    "resolution_floor_pct": 12.5
+  }
+}
